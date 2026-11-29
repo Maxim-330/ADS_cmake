@@ -165,7 +165,7 @@ TEST(ClassMemData, can_reset_memory_for_not_empty_decrease) {
   int* old_data = new int[D1.get_capacity()];
   size_t old_size = D1.get_size();
   for (size_t i = 0; i < old_size; i++) {
-    old_data[i] = (D1.get_data_const()[i]);
+    old_data[i] = static_cast<int>(D1.get_data_const()[i]);
   }
 
   size_t new_size = 13;

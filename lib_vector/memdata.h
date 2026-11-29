@@ -71,7 +71,7 @@ int partition(vector_type* data, int left, int right);
 
 inline int calculate_capacity(size_t size) {
   size_t new_capacity = size / MEM_STEP;
-  return static_cast<int>(static_cast<size_t>(new_capacity + 1) * MEM_STEP);
+  return static_cast<int>((new_capacity + 1) * MEM_STEP);
 }
 
 template <typename vector_type>
@@ -255,7 +255,7 @@ void shuffle(MemData<vector_type>& md) {
     return;
   }
   for (size_t i = md._size - 1; i > 0; i--) {
-    size_t j = rand() % (i + 1);
+    size_t j = static_cast<size_t>(rand()) % (i + 1);
     std::swap(md._data[i], md._data[j]);
   }
 }
