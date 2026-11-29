@@ -255,7 +255,8 @@ void shuffle(MemData<vector_type>& md) {
     return;
   }
   for (size_t i = md._size - 1; i > 0; i--) {
-    size_t j = static_cast<size_t>(rand()) % (i + 1);
+    size_t j =
+        static_cast<size_t>(rand()) % (i + 1);  // NOLINT(runtime/threadsafe_fn)
     std::swap(md._data[i], md._data[j]);
   }
 }

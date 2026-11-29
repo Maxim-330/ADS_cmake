@@ -162,7 +162,7 @@ TEST(ClassMemData, can_reset_memory_for_not_empty_increase) {
 
 TEST(ClassMemData, can_reset_memory_for_not_empty_decrease) {
   MemData<double> D1({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16});
-  int* old_data = new int[D1.get_capacity()];
+  int* old_data = new int[D1.get_size()];
   size_t old_size = D1.get_size();
   for (size_t i = 0; i < old_size; i++) {
     old_data[i] = static_cast<int>(D1.get_data_const()[i]);
@@ -180,6 +180,8 @@ TEST(ClassMemData, can_reset_memory_for_not_empty_decrease) {
     EXPECT_NE(D1.get_data_const()[i], old_data[i]);
   }
   EXPECT_EQ(D1.get_capacity(), new_cap);
+
+  delete[] old_data;
 }
 
 TEST(ClassMemData, can_reset_memory_without_reallocation) {
@@ -217,6 +219,8 @@ TEST(ClassMemData, can_reset_memory_with_shift) {
     EXPECT_EQ(D1.get_data_const()[i - start_index], old_data[i]);
   }
   EXPECT_EQ(D1.get_capacity(), new_cap);
+
+  delete[] old_data;
 }
 
 TEST(ClassMemData, can_clear_memory_for_empty) {
@@ -256,6 +260,8 @@ TEST(ClassMemData, can_set_size) {
   EXPECT_EQ(D3.get_size(), 15);
   ASSERT_THROW(D3.set_size(31), std::invalid_argument);
   ASSERT_NO_THROW(D3.set_size(30));
+
+  delete[] list1;
 }
 
 TEST(ClassMemData, can_compare) {
@@ -278,6 +284,9 @@ TEST(ClassMemData, can_compare) {
   EXPECT_TRUE(D5 == D4);
   EXPECT_TRUE(D6 == D4);
   EXPECT_TRUE(D7 == D4);
+
+  delete[] list1;
+  delete[] list2;
 }
 
 TEST(ClassMemData, can_assigment) {
@@ -310,6 +319,9 @@ TEST(ClassMemData, can_assigment) {
   EXPECT_TRUE(D3.get_data_const() != D4.get_data_const());
   EXPECT_TRUE(D5.get_data_const() != D6.get_data_const());
   EXPECT_TRUE(D6.get_data_const() != D7.get_data_const());
+
+  delete[] list1;
+  delete[] list2;
 }
 
 TEST(ClassMemData, can_move_assigment) {
@@ -336,11 +348,13 @@ TEST(FunctionsForMemData, can_quick_sort) {
   double example2[5] = {2, 2, 2, 2, 2};
   double example3[6] = {1, 2, 2, 3, 4, 100000};
 
-  size_t random_size = (static_cast<size_t>(rand() % 100)) + 1;
+  size_t random_size =
+      (static_cast<size_t>(rand() % 100)) + 1;  // NOLINT(runtime/threadsafe_fn)
   double* random_array = new double[random_size];
 
   for (size_t i = 0; i < random_size; i++) {
-    double zero_to_one = static_cast<double>(rand()) / RAND_MAX;
+    double zero_to_one = static_cast<double>(rand()) /
+                         RAND_MAX;  // NOLINT(runtime/threadsafe_fn)
     random_array[i] = zero_to_one * 200.0 - 100.0;
   }
   MemData<double> DR(random_array, random_size);
@@ -448,6 +462,8 @@ TEST(ClassVector, can_create_with_init_constructor) {
   for (size_t i = 0; i < V1.get_size(); i++) {
     EXPECT_EQ(V1[i], list1[i]);
   }
+
+  delete[] list1;
 }
 
 TEST(ClassVector, can_create_with_copy_constructor) {
@@ -499,6 +515,9 @@ TEST(ClassVector, can_is_empty) {
   EXPECT_FALSE(V5.is_empty());
   EXPECT_FALSE(V6.is_empty());
   EXPECT_FALSE(V7.is_empty());
+
+  delete[] list1;
+  delete[] list2;
 }
 
 TEST(ClassVector, can_get_front) {
