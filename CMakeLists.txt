@@ -16,6 +16,10 @@ add_subdirectory(Queue)
 add_subdirectory(lib_algoritms)    # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_easy_example
 add_subdirectory(lib_vector)          # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_vector
 add_subdirectory(lib_stack_on_mass)   # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_stack_on_mass
+add_subdirectory(lib_list)
+add_subdirectory(lib_dlist)
+add_subdirectory(lib_MultiStack)
+add_subdirectory(lib_QS_on_list)
 add_subdirectory(main)                # подключаем дополнительный CMakeLists.txt из подкаталога с именем main
 
 option(BTEST "build test?" ON)        # указываем подключаем ли google-тесты (ON или YES) или нет (OFF или NO)
