@@ -7,6 +7,7 @@
 #include <ctime>
 #include <initializer_list>
 #include <iostream>
+#include <random>
 #include <stdexcept>
 #include <utility>
 
@@ -62,16 +63,15 @@ class MemData {
   inline bool is_full() const noexcept { return (_size >= _capacity); }
 };
 
-inline int calculate_capacity(size_t size);
+inline size_t calculate_capacity(size_t size);
 
 template <typename vector_type>
 void quick_sort_recursive(vector_type* data, int left, int right);
 template <typename vector_type>
 int partition(vector_type* data, int left, int right);
 
-inline int calculate_capacity(size_t size) {
-  size_t new_capacity = size / MEM_STEP;
-  return static_cast<int>((new_capacity + 1) * MEM_STEP);
+inline size_t calculate_capacity(size_t size) {
+  return ((size / MEM_STEP) + 1) * MEM_STEP;
 }
 
 template <typename vector_type>
@@ -135,7 +135,7 @@ MemData<vector_type>::~MemData() {
 template <typename vector_type>
 void MemData<vector_type>::set_memory(size_t size) noexcept {
   _size = size;
-  _capacity = static_cast<size_t>(calculate_capacity(size));
+  _capacity = calculate_capacity(size);
   if (_data) {
     delete[] _data;
   }
@@ -148,7 +148,7 @@ void MemData<vector_type>::reset_memory(size_t size, size_t start_index) {
     throw std::invalid_argument(
         "ERROR: Can't reset memory! start_index >= size");
   }
-  size_t new_capacity = static_cast<size_t>(calculate_capacity(size));
+  size_t new_capacity = calculate_capacity(size);
   size_t old_capacity = _capacity;
   size_t copy_size = _size;
 
@@ -254,9 +254,11 @@ void shuffle(MemData<vector_type>& md) {
   if (md._size <= 1) {
     return;
   }
+  std::random_device rd;
+  std::mt19937 gen(rd());
+  std::uniform_int_distribution<size_t> dist(0, md._size - 1);
   for (size_t i = md._size - 1; i > 0; i--) {
-    size_t j =
-        static_cast<size_t>(rand()) % (i + 1);  // NOLINT(runtime/threadsafe_fn)
+    size_t j = dist(gen) % (i + 1);
     std::swap(md._data[i], md._data[j]);
   }
 }

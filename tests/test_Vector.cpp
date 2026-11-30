@@ -2,6 +2,7 @@
 
 #include <gtest/gtest.h>
 
+#include <random>
 #include <utility>
 
 #define MEMDATA_TESTS
@@ -348,14 +349,15 @@ TEST(FunctionsForMemData, can_quick_sort) {
   double example2[5] = {2, 2, 2, 2, 2};
   double example3[6] = {1, 2, 2, 3, 4, 100000};
 
-  size_t random_size =
-      (static_cast<size_t>(rand() % 100)) + 1;  // NOLINT(runtime/threadsafe_fn)
+  std::random_device rd;
+  std::mt19937 gen(rd());
+  std::uniform_int_distribution<size_t> dist_size(1, 100);
+  size_t random_size = dist_size(gen);
   double* random_array = new double[random_size];
 
+  std::uniform_real_distribution<double> dist_val(-100.0, 100.0);
   for (size_t i = 0; i < random_size; i++) {
-    double zero_to_one = static_cast<double>(rand()) /
-                         RAND_MAX;  // NOLINT(runtime/threadsafe_fn)
-    random_array[i] = zero_to_one * 200.0 - 100.0;
+    random_array[i] = dist_val(gen);
   }
   MemData<double> DR(random_array, random_size);
   quick_sort(DR);
