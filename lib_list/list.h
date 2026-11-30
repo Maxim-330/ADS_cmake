@@ -1,7 +1,8 @@
+// lib_list/list.h
 // Copyright 2026 Maxim Onotin
 
-#ifndef LIST_H_
-#define LIST_H_
+#ifndef LIB_LIST_LIST_H_
+#define LIB_LIST_LIST_H_
 
 #include <cstddef>
 #include <stdexcept>
@@ -13,7 +14,7 @@ class List {
     T data;
     Node* next;
 
-    Node(const T& val, Node* nxt = nullptr) : data(val), next(nxt) {}
+    explicit Node(const T& val, Node* nxt = nullptr) : data(val), next(nxt) {}
   };
 
   Node* _head;
@@ -202,4 +203,4 @@ class List {
   }
 };
 
-#endif  // LIST_H_
+#endif  // LIB_LIST_LIST_H_

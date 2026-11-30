@@ -30,5 +30,6 @@ if(BTEST)                             # если тесты подключены
     enable_testing()
     add_subdirectory(tests)
 endif()
+target_include_directories(AllTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
 

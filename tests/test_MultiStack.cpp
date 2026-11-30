@@ -1,7 +1,11 @@
-// Copyright 2026 Your Name
+// tests/test_MultiStack.cpp
+// Copyright 2026 Maxim Onotin
+
 #include <gtest/gtest.h>
 
-#include "MultiStack.h"
+#include <utility>
+
+#include "lib_MultiStack/MultiStack.h"
 
 TEST(MultiStackTest, Constructor) {
   MultiStack<int> ms(3, 5);

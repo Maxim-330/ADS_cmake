@@ -1,6 +1,9 @@
+// tests/test_d_list.cpp
+// Copyright 2026 Maxim Onotin
+
 #include <gtest/gtest.h>
 
-#include "d_list.h"
+#include "lib_dlist/d_list.h"
 
 TEST(DListTest, EmptyList) {
   DLinkedList<int> list;

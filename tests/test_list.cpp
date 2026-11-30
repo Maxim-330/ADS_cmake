@@ -1,6 +1,9 @@
+// tests/test_list.cpp
+// Copyright 2026 Maxim Onotin
+
 #include <gtest/gtest.h>
 
-#include "list.h"
+#include "lib_list/list.h"
 
 TEST(ListTest, EmptyList) {
   List<int> list;

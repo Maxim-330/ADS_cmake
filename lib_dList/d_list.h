@@ -1,7 +1,8 @@
-#ifndef D_LIST_H_
-#define D_LIST_H_
-
+// lib_dlist/d_list.h
 // Copyright 2026 Maxim Onotin
+
+#ifndef LIB_DLIST_D_LIST_H_
+#define LIB_DLIST_D_LIST_H_
 
 #include <cstddef>
 #include <stdexcept>
@@ -14,7 +15,7 @@ class DLinkedList {
     Node* next;
     Node* prev;
 
-    Node(const T& val, Node* nxt = nullptr, Node* prv = nullptr)
+    explicit Node(const T& val, Node* nxt = nullptr, Node* prv = nullptr)
         : data(val), next(nxt), prev(prv) {}
   };
 
@@ -239,4 +240,4 @@ class DLinkedList {
   }
 };
 
-#endif  // D_LIST_H_
+#endif  // LIB_DLIST_D_LIST_H_

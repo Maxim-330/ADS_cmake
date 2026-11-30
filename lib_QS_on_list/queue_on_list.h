@@ -1,12 +1,13 @@
+// lib_QS_on_list/queue_on_list.h
 // Copyright 2026 Maxim Onotin
 
-#ifndef QUEUE_ON_LIST_H_
-#define QUEUE_ON_LIST_H_
+#ifndef LIB_QS_ON_LIST_QUEUE_ON_LIST_H_
+#define LIB_QS_ON_LIST_QUEUE_ON_LIST_H_
 
 #include <cstddef>
 #include <stdexcept>
 
-#include "list.h"
+#include "..//lib_list/list.h"
 
 template <class T>
 class QueueOnList {
@@ -50,4 +51,4 @@ class QueueOnList {
   }
 };
 
-#endif  // QUEUE_ON_LIST_H_
+#endif  // LIB_QS_ON_LIST_QUEUE_ON_LIST_H_

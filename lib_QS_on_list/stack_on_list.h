@@ -1,12 +1,13 @@
+// lib_QS_on_list/stack_on_list.h
 // Copyright 2026 Maxim Onotin
 
-#ifndef STACK_ON_LIST_H_
-#define STACK_ON_LIST_H_
+#ifndef LIB_QS_ON_LIST_STACK_ON_LIST_H_
+#define LIB_QS_ON_LIST_STACK_ON_LIST_H_
 
 #include <cstddef>
 #include <stdexcept>
 
-#include "list.h"
+#include "..//lib_list/list.h"
 
 template <class T>
 class StackOnList {
@@ -40,4 +41,4 @@ class StackOnList {
   }
 };
 
-#endif  // STACK_ON_LIST_H_
+#endif  // LIB_QS_ON_LIST_STACK_ON_LIST_H_

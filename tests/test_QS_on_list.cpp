@@ -1,12 +1,14 @@
-// Copyright 2026 Maksim Onotin
+// tests/test_QS_on_list.cpp
+// Copyright 2026 Maxim Onotin
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <stdexcept>
 #include <string>
 
-#include "queue_on_list.h"
-#include "stack_on_list.h"
+#include "lib_QS_on_list/queue_on_list.h"
+#include "lib_QS_on_list/stack_on_list.h"
 
 TEST(StackOnListTest, EmptyOnCreate) {
   StackOnList<int> s;
