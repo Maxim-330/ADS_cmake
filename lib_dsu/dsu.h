@@ -7,7 +7,7 @@
 
 class DSU {
  public:
-  DSU(size_t size = 1);
+  explicit DSU(size_t size = 1);
   ~DSU();
 
   size_t find(size_t element);
