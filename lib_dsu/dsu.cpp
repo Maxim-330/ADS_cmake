@@ -1,9 +1,11 @@
 // Copyright 2026 Onotin Maxim
 
 #include "..//lib_dsu/dsu.h"
+
 #include <stdexcept>
 
-DSU::DSU(size_t size): _parent(new size_t[size]), _rank(new size_t[size]()), _size(size) {
+DSU::DSU(size_t size)
+    : _parent(new size_t[size]), _rank(new size_t[size]()), _size(size) {
   for (size_t i = 0; i < size; ++i) {
     _parent[i] = i;
   }
@@ -39,11 +41,9 @@ void DSU::union_of_sets(size_t first, size_t second) {
 
   if (_rank[root1] < _rank[root2]) {
     _parent[root1] = root2;
-  } 
-  else if (_rank[root1] > _rank[root2]) {
+  } else if (_rank[root1] > _rank[root2]) {
     _parent[root2] = root1;
-  } 
-  else {
+  } else {
     _parent[root2] = root1;
     _rank[root1]++;
   }

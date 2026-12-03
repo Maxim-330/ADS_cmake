@@ -2,8 +2,7 @@
 
 #include <gtest/gtest.h>
 
-#include "..//lib_dsu/dsu.h"
-#include "..//lib_dsu/dsu.cpp"
+#include "lib_dsu/dsu.h"  // NOLINT(build/include)
 
 TEST(DSUTest, Initialization) {
   DSU dsu(5);
