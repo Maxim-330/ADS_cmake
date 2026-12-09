@@ -22,24 +22,24 @@ static double ReadDouble() {
   while (!(std::cin >> v)) {
     std::cin.clear();
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-    std::cout << "Îøèáêà ââîäà. Ââåäèòå ÷èñëî: ";
+    std::cout << "ÐžÑˆÐ¸Ð±ÐºÐ° Ð²Ð²Ð¾Ð´Ð°. Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ñ‡Ð¸ÑÐ»Ð¾: ";
   }
   std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
   return v;
 }
 
 static void PrintState(const Expression& expr) {
-  std::cout << "\nÒåêóùåå âûðàæåíèå:\n";
+  std::cout << "\nÐ¢ÐµÐºÑƒÑ‰ÐµÐµ Ð²Ñ‹Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ:\n";
   if (expr.GetSource().empty()) {
-    std::cout << "  (íå çàäàíî)\n";
+    std::cout << "  (Ð½Ðµ Ð·Ð°Ð´Ð°Ð½Ð¾)\n";
   } else {
     std::cout << "  " << expr.GetSource() << "\n";
   }
 
-  std::cout << "\nÏåðåìåííûå è çíà÷åíèÿ:\n  ";
+  std::cout << "\nÐŸÐµÑ€ÐµÐ¼ÐµÐ½Ð½Ñ‹Ðµ Ð¸ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ñ:\n  ";
   DLinkedList<std::string> names = expr.GetVariableNames();
   if (names.is_empty()) {
-    std::cout << "(íåò ïåðåìåííûõ)\n";
+    std::cout << "(Ð½ÐµÑ‚ Ð¿ÐµÑ€ÐµÐ¼ÐµÐ½Ð½Ñ‹Ñ…)\n";
   } else {
     int idx = 0;
     for (auto it = names.begin(); it != names.end(); ++it, ++idx) {
@@ -50,7 +50,7 @@ static void PrintState(const Expression& expr) {
       } else {
         std::cout << "?";
       }
-      // Çàïÿòàÿ ìåæäó ýëåìåíòàìè
+      // Ð—Ð°Ð¿ÑÑ‚Ð°Ñ Ð¼ÐµÐ¶Ð´Ñƒ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð°Ð¼Ð¸
       auto next = it;
       ++next;
       if (next != names.end()) std::cout << ", ";
@@ -64,28 +64,28 @@ int main() {
   setlocale(LC_ALL, "Russian");
   Expression expr;
 
-  // Äåìîíñòðàöèîííîå âûðàæåíèå èç ÒÇ
+  // Ð”ÐµÐ¼Ð¾Ð½ÑÑ‚Ñ€Ð°Ñ†Ð¸Ð¾Ð½Ð½Ð¾Ðµ Ð²Ñ‹Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ Ð¸Ð· Ð¢Ð—
   try {
     expr.Create("x_1 * sin(y + 7) + y * (-abs(x_2 - 17) + 23)");
   } catch (const std::exception&) {
-    // åñëè âäðóã íå ñîçäàñòñÿ — ïðîäîëæàåì ñ ïóñòûì
+    // ÐµÑÐ»Ð¸ Ð²Ð´Ñ€ÑƒÐ³ Ð½Ðµ ÑÐ¾Ð·Ð´Ð°ÑÑ‚ÑÑ â€” Ð¿Ñ€Ð¾Ð´Ð¾Ð»Ð¶Ð°ÐµÐ¼ Ñ Ð¿ÑƒÑÑ‚Ñ‹Ð¼
   }
 
   while (true) {
     PrintState(expr);
 
-    std::cout << "Ìåíþ:\n";
-    std::cout << "1. Ñîçäàòü íîâîå âûðàæåíèå\n";
-    std::cout << "2. Çàäàòü ïåðåìåííûå\n";
-    std::cout << "3. Âû÷èñëèòü çíà÷åíèå âûðàæåíèÿ\n";
-    std::cout << "0. Âûõîä\n";
-    std::cout << "Âàø âûáîð: ";
+    std::cout << "ÐœÐµÐ½ÑŽ:\n";
+    std::cout << "1. Ð¡Ð¾Ð·Ð´Ð°Ñ‚ÑŒ Ð½Ð¾Ð²Ð¾Ðµ Ð²Ñ‹Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ\n";
+    std::cout << "2. Ð—Ð°Ð´Ð°Ñ‚ÑŒ Ð¿ÐµÑ€ÐµÐ¼ÐµÐ½Ð½Ñ‹Ðµ\n";
+    std::cout << "3. Ð’Ñ‹Ñ‡Ð¸ÑÐ»Ð¸Ñ‚ÑŒ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ Ð²Ñ‹Ñ€Ð°Ð¶ÐµÐ½Ð¸Ñ\n";
+    std::cout << "0. Ð’Ñ‹Ñ…Ð¾Ð´\n";
+    std::cout << "Ð’Ð°Ñˆ Ð²Ñ‹Ð±Ð¾Ñ€: ";
 
     int choice;
     if (!(std::cin >> choice)) {
       std::cin.clear();
       std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-      std::cout << "Îøèáêà ââîäà.\n";
+      std::cout << "ÐžÑˆÐ¸Ð±ÐºÐ° Ð²Ð²Ð¾Ð´Ð°.\n";
       continue;
     }
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -93,39 +93,39 @@ int main() {
     if (choice == 0) break;
 
     if (choice == 1) {
-      std::cout << "Ââåäèòå âûðàæåíèå: ";
+      std::cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð²Ñ‹Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ: ";
       std::string s = ReadLine();
       try {
         expr.Create(s);
-        std::cout << "Âûðàæåíèå óñïåøíî ñîçäàíî.\n";
+        std::cout << "Ð’Ñ‹Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ ÑƒÑÐ¿ÐµÑˆÐ½Ð¾ ÑÐ¾Ð·Ð´Ð°Ð½Ð¾.\n";
       } catch (const std::exception& e) {
-        std::cout << "\nÎøèáêà:\n" << e.what() << "\n";
+        std::cout << "\nÐžÑˆÐ¸Ð±ÐºÐ°:\n" << e.what() << "\n";
       }
     } else if (choice == 2) {
       if (expr.IsEmpty()) {
-        std::cout << "Ñíà÷àëà ñîçäàéòå âûðàæåíèå.\n";
+        std::cout << "Ð¡Ð½Ð°Ñ‡Ð°Ð»Ð° ÑÐ¾Ð·Ð´Ð°Ð¹Ñ‚Ðµ Ð²Ñ‹Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ.\n";
         continue;
       }
       DLinkedList<std::string> names = expr.GetVariableNames();
       if (names.is_empty()) {
-        std::cout << "Â âûðàæåíèè íåò ïåðåìåííûõ.\n";
+        std::cout << "Ð’ Ð²Ñ‹Ñ€Ð°Ð¶ÐµÐ½Ð¸Ð¸ Ð½ÐµÑ‚ Ð¿ÐµÑ€ÐµÐ¼ÐµÐ½Ð½Ñ‹Ñ….\n";
         continue;
       }
       for (auto it = names.begin(); it != names.end(); ++it) {
-        std::cout << "Ââåäèòå " << *it << " = ";
+        std::cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ " << *it << " = ";
         double v = ReadDouble();
         expr.SetVariable(*it, v);
       }
-      std::cout << "Ïåðåìåííûå çàäàíû.\n";
+      std::cout << "ÐŸÐµÑ€ÐµÐ¼ÐµÐ½Ð½Ñ‹Ðµ Ð·Ð°Ð´Ð°Ð½Ñ‹.\n";
     } else if (choice == 3) {
       try {
         double r = expr.Evaluate();
-        std::cout << "Ðåçóëüòàò: " << r << "\n";
+        std::cout << "Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚: " << r << "\n";
       } catch (const std::exception& e) {
-        std::cout << "\nÎøèáêà âû÷èñëåíèÿ:\n" << e.what() << "\n";
+        std::cout << "\nÐžÑˆÐ¸Ð±ÐºÐ° Ð²Ñ‹Ñ‡Ð¸ÑÐ»ÐµÐ½Ð¸Ñ:\n" << e.what() << "\n";
       }
     } else {
-      std::cout << "Íåâåðíûé âûáîð.\n";
+      std::cout << "ÐÐµÐ²ÐµÑ€Ð½Ñ‹Ð¹ Ð²Ñ‹Ð±Ð¾Ñ€.\n";
     }
   }
 

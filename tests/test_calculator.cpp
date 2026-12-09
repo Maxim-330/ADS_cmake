@@ -5,11 +5,8 @@
 #include <cmath>
 #include <stdexcept>
 
-#include "Expression.cpp"
 #include "Expression.h"
-#include "MathFunctions.cpp"
 #include "MathFunctions.h"
-#include "Parser.cpp"
 
 TEST(MathFunctionsTest, SinBasic) {
   EXPECT_NEAR(my_sin(0.0), 0.0, 1e-9);
