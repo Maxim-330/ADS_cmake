@@ -1,11 +1,15 @@
 // Copyright 2026 Maxim Onotin
-#include <clocale>
 #include <iostream>
 #include <limits>
 #include <string>
 
-#include "Expression.h"
-#include "d_list.h"
+#ifdef _WIN32
+#define NOMINMAX
+#include <windows.h>
+#endif
+
+#include "..//lab_calculator/Expression.h"
+#include "..//lib_dlist/d_list.h"
 
 static std::string ReadLine() {
   std::string s;
@@ -46,7 +50,7 @@ static void PrintState(const Expression& expr) {
       } else {
         std::cout << "?";
       }
-      // запятая между элементами
+      // Запятая между элементами
       auto next = it;
       ++next;
       if (next != names.end()) std::cout << ", ";
@@ -57,7 +61,7 @@ static void PrintState(const Expression& expr) {
 }
 
 int main() {
-  setlocale(LC_ALL, "");
+  setlocale(LC_ALL, "Russian");
   Expression expr;
 
   // Демонстрационное выражение из ТЗ

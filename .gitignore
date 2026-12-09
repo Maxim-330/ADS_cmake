@@ -1,4 +1,5 @@
 build/
+x64/
 out/
 cmake-build-*/
 third_party/

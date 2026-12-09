@@ -1,6 +1,6 @@
 // Copyright 2026 Maxim Onotin
 // src/MathFunctions.cpp
-#include "MathFunctions.h"
+#include "..//lab_calculator/MathFunctions.h"
 
 #include <stdexcept>
 

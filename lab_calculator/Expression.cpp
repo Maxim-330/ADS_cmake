@@ -1,12 +1,13 @@
 // Copyright 2026 Maxim Onotin
 // src/Expression.cpp
-#include "Expression.h"
+#include "..//lab_calculator/Expression.h"
 
 #include <cmath>
 #include <stdexcept>
+#include <string>
 
-#include "Parser.h"
-#include "Stack.h"
+#include "..//lab_calculator/Parser.h"
+#include "..//lib_stack_on_mass/Stack.h"
 
 // Стек с запасом: фиксированный размер, как у StackOnMass который реализован
 // ранее
@@ -243,19 +244,20 @@ double Expression::Evaluate() const {
       double b = st.pop();
       double a = st.pop();
       double res = 0.0;
-      if (l.name == "+")
+      if (l.name == "+") {
         res = a + b;
-      else if (l.name == "-")
+      } else if (l.name == "-") {
         res = a - b;
-      else if (l.name == "*")
+      } else if (l.name == "*") {
         res = a * b;
-      else if (l.name == "/") {
+      } else if (l.name == "/") {
         if (b == 0.0) throw std::runtime_error("Division by zero");
         res = a / b;
-      } else if (l.name == "^")
+      } else if (l.name == "^") {
         res = std::pow(a, b);
-      else
+      } else {
         throw std::runtime_error("Unknown operator: " + l.name);
+      }
       st.push(res);
     }
   }

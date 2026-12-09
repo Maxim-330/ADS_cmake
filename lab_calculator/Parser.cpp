@@ -1,12 +1,12 @@
 // Copyright 2026 Maxim Onotin
 // src/Parser.cpp
-#include "Parser.h"
+#include "..//lab_calculator/Parser.h"
 
 #include <cctype>
 #include <stdexcept>
 #include <string>
 
-#include "MathFunctions.h"
+#include "..//lab_calculator/MathFunctions.h"
 
 static void ThrowError(const std::string& input, int pos,
                        const std::string& msg) {
@@ -153,10 +153,11 @@ DLinkedList<Lexem> Parser::Parse(const std::string& input) {
     // 5. Операторы
     if (c == '+' || c == '-' || c == '*' || c == '/' || c == '^') {
       int prio = 1;
-      if (c == '*' || c == '/')
+      if (c == '*' || c == '/') {
         prio = 2;
-      else if (c == '^')
+      } else if (c == '^') {
         prio = 4;
+      }
       result.push_back(Lexem(std::string(1, c), Operator, DBL_MAX, prio));
       ++i;
       continue;

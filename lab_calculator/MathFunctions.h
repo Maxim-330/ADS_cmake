@@ -1,7 +1,7 @@
 // Copyright Maxim Onotin
 // include/MathFunctions.h
-#ifndef INCLUDE_MATHFUNCTIONS_H_
-#define INCLUDE_MATHFUNCTIONS_H_
+#ifndef LAB_CALCULATOR_INCLUDE_MATHFUNCTIONS_H_
+#define LAB_CALCULATOR_INCLUDE_MATHFUNCTIONS_H_
 
 double my_sin(double x);
 double my_cos(double x);
@@ -11,4 +11,4 @@ double my_ln(double x);
 double my_exp(double x);
 double my_abs(double x);
 
-#endif  // INCLUDE_MATHFUNCTIONS_H_
+#endif  // LAB_CALCULATOR_INCLUDE_MATHFUNCTIONS_H_

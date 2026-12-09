@@ -1,12 +1,12 @@
 // Copyright 2026 Maxim Onotin
 // include/Parser.h
-#ifndef INCLUDE_PARSER_H_
-#define INCLUDE_PARSER_H_
+#ifndef LAB_CALCULATOR_INCLUDE_PARSER_H_
+#define LAB_CALCULATOR_INCLUDE_PARSER_H_
 
 #include <string>
 
-#include "Lexem.h"
-#include "d_list.h"
+#include "..//lab_calculator/Lexem.h"
+#include "..//lib_dlist/d_list.h"
 
 class Parser {
  public:
@@ -14,4 +14,4 @@ class Parser {
   static DLinkedList<Lexem> Parse(const std::string& input);
 };
 
-#endif  // INCLUDE_PARSER_H_
+#endif  // LAB_CALCULATOR_INCLUDE_PARSER_H_

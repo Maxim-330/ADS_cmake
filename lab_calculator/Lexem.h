@@ -1,6 +1,6 @@
 // Copyright 2026 Maxim Onotin
-#ifndef INCLUDE_LEXEM_H_
-#define INCLUDE_LEXEM_H_
+#ifndef LAB_CALCULATOR_INCLUDE_LEXEM_H_
+#define LAB_CALCULATOR_INCLUDE_LEXEM_H_
 
 #include <cfloat>
 #include <string>
@@ -34,4 +34,4 @@ struct Lexem {
         function(_function) {}
 };
 
-#endif  // INCLUDE_LEXEM_H_
+#endif  // LAB_CALCULATOR_INCLUDE_LEXEM_H_
