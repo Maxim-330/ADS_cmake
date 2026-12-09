@@ -1,12 +1,12 @@
 // Copyright 2026 Maxim Onotin
 // src/Parser.cpp
-#include "..//lab_calculator/Parser.h"
+#include "../lab_calculator/Parser.h"
 
 #include <cctype>
 #include <stdexcept>
 #include <string>
 
-#include "..//lab_calculator/MathFunctions.h"
+#include "../lab_calculator/MathFunctions.h"
 
 static void ThrowError(const std::string& input, int pos,
                        const std::string& msg) {

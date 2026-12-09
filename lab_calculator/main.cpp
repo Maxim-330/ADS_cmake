@@ -8,8 +8,8 @@
 #include <windows.h>
 #endif
 
-#include "..//lab_calculator/Expression.h"
-#include "..//lib_dlist/d_list.h"
+#include "../lab_calculator/Expression.h"
+#include "../lib_dlist/d_list.h"
 
 static std::string ReadLine() {
   std::string s;
@@ -99,7 +99,7 @@ int main() {
         expr.Create(s);
         std::cout << "Âûðàæåíèå óñïåøíî ñîçäàíî.\n";
       } catch (const std::exception& e) {
-        std::cout << "\nÎØÈÁÊÀ:\n" << e.what() << "\n";
+        std::cout << "\nÎøèáêà:\n" << e.what() << "\n";
       }
     } else if (choice == 2) {
       if (expr.IsEmpty()) {
@@ -122,7 +122,7 @@ int main() {
         double r = expr.Evaluate();
         std::cout << "Ðåçóëüòàò: " << r << "\n";
       } catch (const std::exception& e) {
-        std::cout << "\nÎØÈÁÊÀ ÂÛ×ÈÑËÅÍÈß:\n" << e.what() << "\n";
+        std::cout << "\nÎøèáêà âû÷èñëåíèÿ:\n" << e.what() << "\n";
       }
     } else {
       std::cout << "Íåâåðíûé âûáîð.\n";

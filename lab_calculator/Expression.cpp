@@ -1,13 +1,13 @@
 // Copyright 2026 Maxim Onotin
 // src/Expression.cpp
-#include "..//lab_calculator/Expression.h"
+#include "../lab_calculator/Expression.h"
 
 #include <cmath>
 #include <stdexcept>
 #include <string>
 
-#include "..//lab_calculator/Parser.h"
-#include "..//lib_stack_on_mass/Stack.h"
+#include "../lab_calculator/Parser.h"
+#include "../lib_stack_on_mass/Stack.h"
 
 // Стек с запасом: фиксированный размер, как у StackOnMass который реализован
 // ранее

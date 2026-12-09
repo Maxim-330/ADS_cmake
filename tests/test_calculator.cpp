@@ -1,3 +1,4 @@
+// Copyright 2026 Maxim Onotin
 #define _USE_MATH_DEFINES
 #include <gtest/gtest.h>
 

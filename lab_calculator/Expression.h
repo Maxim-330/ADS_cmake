@@ -1,12 +1,12 @@
 // Copyright 2026 Maxim Onotin
 // include/Expression.h
-#ifndef LAB_CALCULATOR_INCLUDE_EXPRESSION_H_
-#define LAB_CALCULATOR_INCLUDE_EXPRESSION_H_
+#ifndef LAB_CALCULATOR_EXPRESSION_H_
+#define LAB_CALCULATOR_EXPRESSION_H_
 
 #include <string>
 
-#include "..//lab_calculator/Lexem.h"
-#include "..//lib_dlist/d_list.h"
+#include "../lab_calculator/Lexem.h"
+#include "../lib_dlist/d_list.h"
 
 // Пара (имя переменной, значение)
 struct VarValue {
@@ -39,4 +39,4 @@ class Expression {
   bool IsEmpty() const { return source_.empty(); }
 };
 
-#endif  // LAB_CALCULATOR_INCLUDE_EXPRESSION_H_
+#endif  // LAB_CALCULATOR_EXPRESSION_H_
