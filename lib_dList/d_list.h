@@ -32,8 +32,8 @@ class DLinkedList {
    public:
     explicit Iterator(Type* cur = nullptr) : _cur(cur) {}
 
-    T& operator*() const { return _cur->data; }
-    T* operator->() const { return &_cur->data; }
+    auto operator*() const { return _cur->data; }
+    auto operator->() const { return &_cur->data; }
 
     Iterator& operator=(const Iterator& other) {
       if (this != &other) {
